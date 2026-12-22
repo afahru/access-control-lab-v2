@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>access-control-lab-v2 · Lab Access Control Lokal</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <a class="skip" href="#lab-content">Lewati ke konten lab</a>
+  <header class="topbar">
+    <div class="brand">
+      <h1>access-control-lab-v2</h1>
+      <p class="tagline">Lab latihan access control · lokal (127.0.0.1) · data 100% sintetis</p>
+    </div>
+    <div class="controls">
+      <fieldset class="seg" aria-describedby="mode-desc">
+        <legend>Mode global</legend>
+        <label><input type="radio" name="mode" value="vulnerable" checked> Rentan</label>
+        <label><input type="radio" name="mode" value="fixed"> Aman (fixed)</label>
+      </fieldset>
+      <fieldset class="seg">
+        <legend>Akun aktif</legend>
+        <label><input type="radio" name="user" value="alice" checked> Alice <small>(pemilik)</small></label>
+        <label><input type="radio" name="user" value="bob"> Bob <small>(penyerang)</small></label>
+        <label><input type="radio" name="user" value="guest"> Guest</label>
+      </fieldset>
+      <div class="score" aria-live="polite">
+        <span class="score-label">Skor</span>
+        <strong id="score">0</strong><span>/800</span>
+        <div class="bar" role="progressbar" aria-label="Progres keseluruhan" aria-valuemin="0" aria-valuemax="800" aria-valuenow="0" id="score-bar"><span id="score-fill"></span></div>
+      </div>
+      <div class="reset-group">
+        <button type="button" id="reset-data" class="btn ghost">Reset data server</button>
+        <button type="button" id="reset-all" class="btn danger">Reset semua progres</button>
+      </div>
+    </div>
+  </header>
+  <p id="mode-desc" class="mode-banner" role="status"></p>
+
+  <div class="layout">
+    <nav class="labnav" aria-label="Daftar lab">
+      <ol id="lab-list"></ol>
+    </nav>
+
+    <main id="lab-content" tabindex="-1">
+      <section class="card" aria-labelledby="lab-title">
+        <div class="lab-head">
+          <h2 id="lab-title"></h2>
+          <div class="lab-status" id="lab-status"></div>
+        </div>
+        <p id="lab-objective" class="objective"></p>
+        <div class="lab-actions-row">
+          <button type="button" id="reset-lab" class="btn ghost small">Reset data lab ini</button>
+          <span class="muted" id="lab-note"></span>
+        </div>
+      </section>
+
+      <div class="grid2">
+        <section class="card" aria-labelledby="h-objects">
+          <h3 id="h-objects">Objek seed (sintetis)</h3>
+          <div id="objects" class="table-wrap"></div>
+        </section>
+
+        <section class="card" aria-labelledby="h-presets">
+          <h3 id="h-presets">Langkah cepat</h3>
+          <p class="muted">Klik langkah untuk mengisi request (akun ikut diganti), lalu tekan <b>Kirim</b>.</p>
+          <ol id="presets" class="presets"></ol>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="h-request">
+        <h3 id="h-request">Panel request</h3>
+        <form id="req-form" class="req-form">
+          <div class="req-line">
+            <label class="sr-only" for="req-method">Method</label>
+            <select id="req-method">
+              <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option>
+            </select>
+            <label class="sr-only" for="req-path">Path</label>
+            <input id="req-path" type="text" spellcheck="false" autocomplete="off" required pattern="/api/.*" title="Path harus diawali /api/">
+            <button type="submit" class="btn primary">Kirim</button>
+          </div>
+          <p class="muted req-headers" id="req-headers"></p>
+          <label for="req-body">Body JSON (untuk POST/PUT/PATCH)</label>
+          <textarea id="req-body" rows="3" spellcheck="false"></textarea>
+        </form>
+        <div class="response" aria-live="polite">
+          <div class="resp-meta" id="resp-meta">Belum ada request.</div>
+          <pre id="resp-body" tabindex="0" aria-label="Body response"></pre>
+        </div>
+        <details class="history">
+          <summary>Riwayat request (sesi ini)</summary>
+          <ol id="history"></ol>
+        </details>
+      </section>
+
+      <div class="grid2">
+        <section class="card" aria-labelledby="h-secure">
+          <h3 id="h-secure">Perilaku aman yang diharapkan</h3>
+          <p id="lab-secure"></p>
+          <h3>Penjelasan</h3>
+          <p id="lab-explain"></p>
+        </section>
+        <section class="card" aria-labelledby="h-help">
+          <h3 id="h-help">Bantuan</h3>
+          <details><summary>Petunjuk</summary><ul id="lab-hints"></ul></details>
+          <details><summary>Solusi lengkap</summary><ol id="lab-solution"></ol></details>
+          <details><summary>Remediasi</summary><p id="lab-fix"></p></details>
+        </section>
+      </div>
+    </main>
+  </div>
+  <footer class="foot">Semua data fiktif. Aplikasi tidak melakukan panggilan jaringan keluar. Progres disimpan di localStorage browser Anda saja.</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
